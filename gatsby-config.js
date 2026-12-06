@@ -6,7 +6,7 @@ module.exports = {
   },
   plugins: [
     {
-      resolve: 'gatsby-theme-code-notes',
+      resolve: 'smooth-doc',
       options: {
         contentPath: 'notes',
         basePath: '/',
