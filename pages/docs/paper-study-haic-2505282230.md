@@ -1,5 +1,8 @@
 ---
 title: 인간-AI 협업 연구 트렌드 2025; 증강지능 시대의 새로운 패러다임
+section: '논문 노트'
+order: 4
+slug: /paper-study-haic-2505282230/
 tags:
   - paper
 emoji: >

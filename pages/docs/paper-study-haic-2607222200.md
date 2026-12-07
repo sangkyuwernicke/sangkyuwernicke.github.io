@@ -1,11 +1,14 @@
 ---
-title: 2026년 5~7월 트레이딩 AI 에이전트 최신 연구 동향
+title: 2026년 5~7월 트레이딩 AI 에이전트 최신 연구 서베이
+section: '논문 노트'
+order: 3
+slug: /paper-study-haic-2607222200/
 tags:
   - paper
+link: https://sangkyuwernicke.github.io/report/survey2607
 emoji: >
-modified: 2026-07-25
+modified: 2026-07-22
 ---
-
 
 # 트레이딩 AI 에이전트 서베이: 2026년 5~7월 최신 연구 동향
 

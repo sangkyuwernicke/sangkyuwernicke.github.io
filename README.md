@@ -1,182 +1,47 @@
-<div align="center">
-  <img src="https://raw.githubusercontent.com/mrmartineau/gatsby-theme-code-notes/master/assets/opengraph.png" width="640">
+# sangkyu.wernicke
 
-  <h2>A starter for the "Code Notes" Gatsby theme</h2>
+인간-AI 협업과 트레이딩 AI 에이전트 연구를 읽고 정리한 노트를 모아 두는 개인 사이트입니다.
+Gatsby 테마는 `gatsby-theme-code-notes`에서 [smooth-doc](https://github.com/gregberge/smooth-doc)으로 옮겼습니다.
 
-  <p>
-    <a href="https://github.com/MrMartineau/gatsby-theme-code-notes/blob/master/LICENSE">
-      <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="gatsby-theme-code-notes is released under the MIT license." />
-    </a>
-    <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs welcome!" />
-    <a href="https://twitter.com/intent/follow?screen_name=MrMartineau">
-      <img src="https://img.shields.io/twitter/follow/MrMartineau.svg?label=Follow%20@MrMartineau" alt="Follow @MrMartineau" />
-    </a>
-  </p>
+## 구조
 
-  <p>
-    <a href="#Features">Features</a> •
-    <a href="#setup">Setup</a> •
-    <a href="#usage">Usage</a> •
-    <a href="https://code-notes-example.netlify.com/">Demo</a>
-  </p>
+| 경로 | 설명 |
+| --- | --- |
+| `pages/index.mdx` | 첫 화면 |
+| `pages/docs/*.md` | 사이드바에 나오는 노트(문서 페이지) |
+| `pages/report.js` | 예전에 쓰던 페이지 컴포넌트(현재 빌드에 포함되지 않음) |
+| `gatsby-config.js` | smooth-doc 테마 설정 (`name`, `description`, `siteUrl`, `sections` …) |
+| `.github/workflows/pages.yml` | `main`에 push하면 빌드해 `gh-pages`로 배포 |
 
-<a href="https://www.producthunt.com/posts/code-notes-2?utm_source=badge-featured&utm_medium=badge&utm_souce=badge-code-notes-2" target="_blank" aria-label="View Code Notes on Product Hunt"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=206754&theme=light" alt="Code Notes - A Gatsby theme for publishing code-related notes online | Product Hunt Embed" style="width: 250px; height: 54px;" width="250px" height="54px" /></a>
+## 노트 추가하기
 
-</div>
+`pages/docs/`에 `.md` 파일을 만들고 frontmatter를 채웁니다.
 
-## Features
-
-- Notes can:
-  - be written using Markdown (`.md`) or [MDX](https://mdxjs.com/) (`.mdx`)
-  - have zero, one or many tags. See an example [here](https://code-notes-example.netlify.app/syntax-highlighting)
-  - have associated emojis 👏
-  - be nested in subfolders so you can organise them how you like
-- Full syntax highlighting for most programming languages
-- Extra markdown features have also been added. Find out more [here](https://code-notes-example.netlify.app/markdown-features)
-- Note search powered by the super-fast [Flexsearch](https://github.com/nextapps-de/flexsearch)
-
-# Setup
-
-## Using Gatsby Starter Code Notes
-
-This guide will take you through setting up Code Notes with Gatsby Starter Code Notes.
-
-### Step 1: Starter installation
-
-##### With `gatsby-cli`:
-
-```sh
-gatsby new code-notes https://github.com/MrMartineau/gatsby-starter-code-notes
-```
-
-##### With `git clone`:
-
-```sh
-git clone git@github.com:MrMartineau/gatsby-starter-code-notes.git
-
-cd code-notes
-
-yarn
-```
-
-### Step 2: Develop & Build
-
-Once installed or cloned locally and all packages are installed you can begin developing your site.
-
-```sh
-# Run localhost
-yarn dev
-
-# Build your Gatsby site
-yarn build
-```
-
-## Usage
-
-### Theme Options
-
-| Key                        | Default value                                             | Description                                                                                                                                                                       |
-| -------------------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `basePath`                 | `/`                                                       | Root url for all notes pages                                                                                                                                                      |
-| `contentPath`              | `/content/notes`                                          | Location of notes content                                                                                                                                                         |
-| `logo`                     | `''` (empty string)                                       | Path to your site's logo. Will be used as the `src` attribute for an image                                                                                                        |
-| `showDescriptionInSidebar` | `true`                                                    | Show `config.site.description` in the sidebar                                                                                                                                     |
-| `gitRepoContentPath`       | `''`                                                      | Set the location for your notes if they're hosted online, e.g. your git repo. This will show a "Edit this page" link underneath each note                                         |
-| `showThemeInfo`            | `true`                                                    | Show info about this Gatsby theme                                                                                                                                                 |
-| `mdxOtherwiseConfigured`   | `true`                                                    | Configure `gatsby-plugin-mdx`. Note that most sites will not need to use this flag. If your site has already configured `gatsby-plugin-mdx` separately, set this flag `false`.    |
-| `flexSearchEngineOptions`  | `{ encode: 'icase', tokenize: 'forward', resolution: 9 }` | Configure FlexSearch's index method. The default value uses FlexSearch's `default` preset. Find out your other options [here](https://github.com/nextapps-de/flexsearch#presets). |
-
-### Example usage
-
-```js
-// gatsby-config.js
-module.exports = {
-  plugins: [
-    {
-      resolve: `gatsby-theme-code-notes`,
-      options: {
-        basePath: '/',
-        contentPath: '/content/notes',
-        gitRepoContentPath:
-          'https://github.com/mrmartineau/gatsby-theme-code-notes/tree/master/example/code-notes/',
-        showDescriptionInSidebar: true,
-        showThemeInfo: false,
-        logo: 'https://brand.zander.wtf/Avatar.png',
-      },
-    },
-  ],
-}
-```
-
-Add notes to your site by creating `md` or `mdx` files inside `/content/notes`.
-
-> Note that if you've changed the default `contentPath` in the configuration, you'll want to add your markdown files in the directory specified by that path.
-
-### Note frontmatter
-
-Frontmatter information (written in YAML) can be used to add metadata and extra information for your notes
-
-Only the `title` field is required, the rest are optional.
-
-```yaml
+```markdown
 ---
-title: Note metadata
-emoji: 😃
-tags:
-  - metadata
-  - info
-link: https://zander.wtf
+title: 노트 제목
+section: '논문 노트'
+order: 8
+slug: /my-note-slug/
 ---
 
+본문…
 ```
 
-#### Link
+- `section`은 사이드바 그룹 이름입니다. `gatsby-config.js`의 `sections` 배열과 값이 같아야 그룹 순서가 정해집니다.
+- `order`는 그룹 안에서의 정렬 순서입니다(작을수록 위). 없으면 제목 가나다순으로 정렬됩니다.
+- `slug`를 생략하면 `/docs/파일명/`이 주소가 됩니다. 기존 주소를 유지하려면 `slug`를 직접 적습니다.
 
-The `link` item is used to display a link that is related to the note itself. It will appear below the title if.
+## 개발
 
-#### Emoji
-
-The `emoji` frontmatter item will add an emoji beside the title on listing views and above the title on individual note pages
-
-#### Tags
-
-The `tags` array frontmatter item allows you to add as many tags to a note as you'd like.
-
-### Advanced usage
-
-#### PWA
-
-Turn your code notes into a PWA using [this extra config](https://github.com/mrmartineau/notes.zander.wtf/blob/master/gatsby-config.js#L20-L38). This requires `gatsby-plugin-manifest` and `gatsby-plugin-offline`.
-
-```js
-// gatsby-config.js
-{
-  resolve: `gatsby-plugin-manifest`,
-  options: {
-    name: `Zander's Code Notes`,
-    short_name: `CodeNotes`,
-    description: `Notes on code. My memory bank.`,
-    start_url: `/`,
-    background_color: `hsl(210, 38%, 95%)`,
-    theme_color: `hsl(345, 100%, 69%)`,
-    display: `standalone`,
-    icon: `static/logo.png`,
-  },
-},
-{
-  resolve: `gatsby-plugin-offline`,
-  options: {
-    precachePages: [`/*`, `/tag/*`],
-  },
-},
+```bash
+npm install
+npm run dev     # http://localhost:8000
+npm run build   # public/ 에 정적 사이트 생성
+npm run serve   # 빌드 결과 미리보기
 ```
 
-For more information visit the [Theme repository](https://github.com/MrMartineau/gatsby-theme-code-notes)
+## 배포
 
----
-
-## License
-
-[MIT](https://choosealicense.com/licenses/mit/) © [Zander Martineau](https://zander.wtf)
-
-> Made by Zander • [zander.wtf](https://zander.wtf) • [GitHub](https://github.com/mrmartineau/) • [Twitter](https://twitter.com/mrmartineau/)
+`main` 브랜치에 push하면 GitHub Actions(`pages.yml`)가 `npm install && npm run build`를 실행하고
+`public/`을 `gh-pages` 브랜치로 올립니다. GitHub Pages는 `gh-pages` 브랜치를 바라봅니다.
