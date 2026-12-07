@@ -37,3 +37,4 @@ modified: 2026-12-08
 * **저자**: Sebastian Bell, Ali Kakhbod, Martin Lettau, Abdolreza Nazemi
 * **게재 학술지**: *Journal of Financial Economics* (Volume 181, 2026년, Article 104294)
 * **DOI**: [10.1016/j.jfineco.2026.104294](https://doi.org/10.1016/j.jfineco.2026.104294)
+* https://notebook.google.com/notebook/c3912a8c-6eb9-4fa4-80a4-bf82b6513790
