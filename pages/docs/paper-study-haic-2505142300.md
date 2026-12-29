@@ -1,5 +1,8 @@
 ---
 title: ChatCollab; Exploring Collaboration Between Humans and AI Agents in Software Teams
+section: '논문 노트'
+order: 6
+slug: /paper-study-haic-2505142300/
 tags:
   - paper
 emoji: >

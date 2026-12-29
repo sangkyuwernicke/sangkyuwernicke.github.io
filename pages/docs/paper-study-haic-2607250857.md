@@ -1,5 +1,8 @@
 ---
 title: Agentic RL Backtest & Bias Resolution Report
+section: '논문 노트'
+order: 2
+slug: /paper-study-haic-2607250857/
 tags:
   - paper
 emoji: >

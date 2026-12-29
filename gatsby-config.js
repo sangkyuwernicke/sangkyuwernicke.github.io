@@ -1,27 +1,22 @@
 module.exports = {
   siteMetadata: {
     title: 'sangkyu.wernicke',
-    description: `sangkyu.wernicke`,
+    description: '인간-AI 협업과 트레이딩 AI 에이전트 연구 노트',
     author: 'Sangkyu',
   },
   plugins: [
     {
-      resolve: 'gatsby-theme-code-notes',
+      resolve: 'smooth-doc',
       options: {
-        contentPath: 'notes',
-        basePath: '/',
-        showThemeInfo: true,
-        showDescriptionInSidebar: true,
-        showDate: true,
-        // gitRepoContentPath: 'https://github.com/mrmartineau/gatsby-starter-code-notes/tree/master/notes',
-        // openSearch: {
-        //   siteShortName: `My Code Notes`,
-        //   siteUrl: 'https://my-website.com',
-        //   siteTags: 'code',
-        //   siteContact: 'https://twitter.com/???',
-        //   siteDescription:
-        //     'Code Notes',
-        // },
+        name: 'sangkyu.wernicke',
+        description: '인간-AI 협업과 트레이딩 AI 에이전트 연구 노트',
+        siteUrl: 'https://sangkyuwernicke.github.io/',
+        author: 'Sangkyu',
+        // 사이드바 그룹 순서. 페이지 frontmatter의 section 값과 맞춰야 한다.
+        sections: ['논문 노트'],
+        githubRepositoryURL:
+          'https://github.com/sangkyuwernicke/sangkyuwernicke.github.io',
+        githubDefaultBranch: 'main',
       },
     },
   ],

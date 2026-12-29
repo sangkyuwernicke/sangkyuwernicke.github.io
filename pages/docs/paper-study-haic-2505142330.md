@@ -1,5 +1,8 @@
 ---
 title: When Are Combinations of Humans and AI Useful? - A Systematic Review and Meta-Analysis
+section: '논문 노트'
+order: 5
+slug: /paper-study-haic-2505142330/
 tags:
   - paper
 emoji: >

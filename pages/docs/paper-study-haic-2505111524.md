@@ -1,5 +1,8 @@
 ---
 title: Study on Human-AI Collaboration
+section: '논문 노트'
+order: 7
+slug: /paper-study-haic-2505111524/
 tags:
   - paper
 emoji: >
